@@ -1,12 +1,25 @@
 import 'package:flutter/material.dart';
 
-class CurrencyConverterMaterialPage extends StatelessWidget {
+class CurrencyConverterMaterialPage extends StatefulWidget {
   const CurrencyConverterMaterialPage({super.key});
 
   @override
+  State<CurrencyConverterMaterialPage> createState() =>
+      _CurrencyConverterMaterialPageState();
+}
+
+class _CurrencyConverterMaterialPageState
+    extends State<CurrencyConverterMaterialPage> {
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  double amount = 0;
+  final TextEditingController textEditingController = TextEditingController();
+
+  @override
   Widget build(BuildContext context) {
-    double amount = 0;
-    final TextEditingController textEditingController = TextEditingController();
     final border = OutlineInputBorder(
       borderSide: BorderSide(
         color: Color.fromARGB(255, 11, 65, 63),
@@ -26,7 +39,7 @@ class CurrencyConverterMaterialPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text(
-              amount.toString(),
+              '₹ $amount',
               style: TextStyle(
                 fontSize: 40.0,
                 fontWeight: FontWeight.bold,
@@ -63,7 +76,9 @@ class CurrencyConverterMaterialPage extends StatelessWidget {
             ),
             TextButton(
               onPressed: () {
-                amount = double.parse(textEditingController.text) * 92;
+                setState(() {
+                  amount = double.parse(textEditingController.text) * 92;
+                });
               },
               style: TextButton.styleFrom(
                 foregroundColor: Colors.white,
